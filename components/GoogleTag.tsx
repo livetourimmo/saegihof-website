@@ -37,7 +37,24 @@ gtag('config', ${JSON.stringify(messId)});`;
   return (
     <>
       <script id="google-tag-einwilligung" dangerouslySetInnerHTML={{ __html: einrichten }} />
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(messId)}`} />
+      {/* gtag.js erst nach dem Laden der Seite (googleTagNachladen unten). */}
+      <script id="google-tag-laden" dangerouslySetInnerHTML={{ __html: googleTagNachladen(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(messId)}`) }} />
     </>
+  );
+}
+
+/**
+ * Laedt gtag.js erst nach dem load-Ereignis, sobald der Browser Zeit hat
+ * (spaetestens nach 2 s). So konkurriert der Tag (~180 KB) nicht mit dem
+ * Startbild. Die Einwilligung (Consent Mode v2) ist vorher schon gesetzt; alle
+ * gtag-Befehle warten bis dahin in dataLayer. Entscheid 2026-12-02.
+ */
+function googleTagNachladen(quelle: string): string {
+  const url = JSON.stringify(quelle).replace(/</g, "\\u003c");
+  return (
+    "(function(){function l(){var s=document.createElement(\"script\");s.async=true;s.src=" +
+    url +
+    ";document.head.appendChild(s)}function w(){\"requestIdleCallback\"in window?requestIdleCallback(l,{timeout:2000}):setTimeout(l,1)}" +
+    "document.readyState===\"complete\"?w():addEventListener(\"load\",w,{once:true})})();"
   );
 }
