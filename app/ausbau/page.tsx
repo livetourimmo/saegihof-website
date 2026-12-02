@@ -59,7 +59,7 @@ export default function AusbauSeite() {
       {/* ══ PAGE HERO ══ */}
       <div className="page-hero">
         <div className="page-hero-bg">
-          <Image src="/img/bad.webp" alt="Sägihof Therwil — Innenausbau" fill sizes="100vw" quality={80} priority />
+          <Image src="/img/bad.webp" alt="Sägihof Therwil — Innenausbau" fill sizes="100vw" quality={80} priority fetchPriority="high" />
         </div>
         <div className="page-hero-overlay"></div>
         <div className="page-hero-content">

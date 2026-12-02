@@ -54,7 +54,7 @@ export default function Herovideo() {
 
   return (
     <div className="page-hero-bg hero-video">
-      <Image src={POSTER} alt="Therwil aus der Luft — Dorfkern, Felder und Bahnlinie" fill sizes="100vw" quality={80} priority />
+      <Image src={POSTER} alt="Therwil aus der Luft — Dorfkern, Felder und Bahnlinie" fill sizes="100vw" quality={80} priority fetchPriority="high" />
       {quelle && (
         <video
           ref={videoRef}

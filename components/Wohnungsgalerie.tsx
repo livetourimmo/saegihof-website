@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 
 const BILDER = [
@@ -64,8 +65,15 @@ export default function Wohnungsgalerie() {
               }
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- Zuschnitt und Grösse steuert das CSS. */}
-            <img src={bild.src} alt={bild.alt} loading="lazy" />
+            {/* next/image in Kachelgrösse statt 2560 px; Zuschnitt und Grösse steuert das CSS. */}
+            <Image
+              src={bild.src}
+              alt={bild.alt}
+              width={1280}
+              height={720}
+              sizes="(max-width: 900px) 50vw, 25vw"
+              quality={80}
+            />
           </div>
         ))}
       </div>

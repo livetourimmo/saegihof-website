@@ -20,7 +20,7 @@ export default function ProjektSeite() {
       {/* ══ PAGE HERO ══ */}
       <div className="page-hero">
         <div className="page-hero-bg">
-          <Image src="/img/aussicht.webp" alt="Sägihof Therwil — Aussenansicht" fill sizes="100vw" quality={80} priority />
+          <Image src="/img/aussicht.webp" alt="Sägihof Therwil — Aussenansicht" fill sizes="100vw" quality={80} priority fetchPriority="high" />
         </div>
         <div className="page-hero-overlay"></div>
         <div className="page-hero-content">

@@ -51,7 +51,7 @@ export default function Startseite() {
             src="/img/innenhof.webp"
             alt="Sägihof — Innenhof mit Grünraum und Spielplatz"
             fill
-            sizes="100vw" quality={80} priority
+            sizes="100vw" quality={80} priority fetchPriority="high"
           />
         </div>
         <div className="hero-overlay"></div>
