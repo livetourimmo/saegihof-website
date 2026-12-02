@@ -37,10 +37,13 @@ export default function Navbar({ aktiv }: { aktiv: string }) {
           {/*
             Hauptlogo (dunkle Fassung). Die helle Fassung fuer dunkle
             Hintergruende liegt als /img/logo-hell.png bereit.
+            logo-dunkel-web.svg ist eine Webkopie von logo-dunkel.svg: das
+            eingebettete Bild hat 600 statt 900 px (50 statt 137 KB, Ladezeit),
+            die gelieferte Datei liegt unveraendert daneben (Freigabe 2026-12-02).
           */}
           {/* eslint-disable-next-line @next/next/no-img-element -- Die Grösse steuert das CSS über height/width:auto. */}
           <img
-            src="/img/logo-dunkel.svg"
+            src="/img/logo-dunkel-web.svg"
             alt="Sägihof Therwil"
             style={logoFehlt ? { display: 'none' } : undefined}
             onError={() => setLogoFehlt(true)}
