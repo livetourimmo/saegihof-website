@@ -8,9 +8,10 @@ import { SPEICHERSCHLUESSEL } from '@/lib/einwilligung';
  *
  * Daran hängen:
  *
- *  • **Fremde Inhalte** — Wohnungsnavigator, Rundgang und Umgebungskarte werden von den
+ *  • **Fremde Inhalte** — Wohnungsnavigator und Rundgang werden von den
  *    Servern ihrer Anbieter geladen, die dabei die IP-Adresse erfahren. Ohne
- *    Zustimmung vollständig aus.
+ *    Zustimmung vollständig aus. Die Lagekarte von liveTour lädt seit
+ *    2026-12-02 direkt (keine Cookies, kein Tracking).
  *  • **Meta-Pixel** — wird gar nicht erst eingebunden, solange keine Zustimmung
  *    vorliegt; ohne Skript gibt es weder Cookies noch übertragene Messdaten.
  *  • **Google Analytics 4** — läuft im Einwilligungsmodus (Consent Mode v2):
@@ -25,7 +26,7 @@ export type Wahl = 'unbekannt' | 'notwendig' | 'alle';
 
 type Kontextwert = {
   wahl: Wahl;
-  /** Dürfen Navigator, Rundgang und Karte von fremden Servern geladen werden? */
+  /** Dürfen Navigator und Rundgang von fremden Servern geladen werden? */
   fremdinhalteErlaubt: boolean;
   /** Darf der Meta-Pixel geladen werden und Google Analytics Cookies setzen? */
   analyseErlaubt: boolean;

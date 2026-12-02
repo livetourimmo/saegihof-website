@@ -117,18 +117,22 @@ export default function DatenschutzSeite() {
           <li>
             <strong>CloudPano</strong> — virtueller Wohnungsrundgang auf der Seite «Ausbau»
           </li>
-          <li>
-            <strong>Lagekarte</strong> der liveTour Immobilienmarketing GmbH (map.livetour.ch,
-            betrieben über Vercel, Serverregion Frankfurt am Main) — interaktive Umgebungskarte auf
-            der Seite «Lage». Die Kartengrundlage und das Luftbild stammen vom Bundesamt für
-            Landestopografie swisstopo, die Orte aus OpenStreetMap und vom Bundesamt für Verkehr.
-            Beim Laden erhalten Vercel und swisstopo Ihre IP-Adresse und Angaben zum Browser. Die
-            Karte setzt keine Cookies und nutzt keine Analyse- oder Werbedienste.
-          </li>
         </ul>
+
         <p>
           Schriften, Bilder und das Drohnenvideo werden von dieser Webseite selbst ausgeliefert. Es
           besteht dadurch keine Verbindung zu externen Schrift-, Bild- oder Videoanbietern.
+        </p>
+
+        <h2>Lagekarte</h2>
+        <p>
+          Die interaktive Umgebungskarte auf der Seite «Lage» wird beim Aufruf der Seite direkt von
+          map.livetour.ch geladen, ohne vorherige Zustimmung. Sie wird von der liveTour
+          Immobilienmarketing GmbH bereitgestellt und bei Vercel gehostet (Serverregion Frankfurt am
+          Main). Die Kartenkacheln kommen vom Bundesamt für Landestopografie swisstopo
+          (vectortiles.geo.admin.ch), die Orte aus OpenStreetMap und vom Bundesamt für Verkehr.
+          Dabei wird technisch Ihre IP-Adresse an Vercel und swisstopo übermittelt. Die Karte setzt
+          keine Cookies und nutzt kein Tracking.
         </p>
 
         <h2>Cookies und Ihre Einwilligung</h2>
@@ -147,7 +151,8 @@ export default function DatenschutzSeite() {
         </p>
         <p>
           Solange Sie nicht zugestimmt haben, werden weder der Meta-Pixel noch eine der
-          Einbettungen geladen; diese Anbieter erhalten dann keine Daten. Google Analytics wird im
+          Einbettungen geladen (ausgenommen die Lagekarte, siehe oben); diese Anbieter erhalten dann
+          keine Daten. Google Analytics wird im
           Einwilligungsmodus dagegen immer geladen, setzt ohne Ihre Zustimmung aber keine Cookies
           (siehe nächster Abschnitt).
         </p>

@@ -241,8 +241,8 @@ export default function LageSeite() {
         </div>
 
         <div className="karte-embed reveal">
-          {/* Lagekarte von liveTour (map.livetour.ch, seit 2026-12-02 statt Atlist) */}
-          <ExternerInhalt anbieter="liveTour (map.livetour.ch, Kartengrundlage swisstopo)" beschreibung="Interaktive Karte der Umgebung">
+          {/* Lagekarte von liveTour (map.livetour.ch, seit 2026-12-02 statt Atlist).
+              Lädt direkt ohne Zustimmung: keine Cookies, kein Tracking (siehe Datenschutz). */}
           <iframe
             id="lagekarte"
             src="https://map.livetour.ch/k/saegihof-therwil"
@@ -252,7 +252,6 @@ export default function LageSeite() {
             style={{ border: 0 }}
             allow="fullscreen"
           ></iframe>
-          </ExternerInhalt>
         </div>
       </section>
 
