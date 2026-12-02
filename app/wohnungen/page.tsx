@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { seitenMetadaten } from '@/lib/seo';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -15,8 +16,7 @@ export default function WohnungenSeite() {
       {/* ══ PAGE HERO ══ */}
       <div className="page-hero">
         <div className="page-hero-bg">
-          {/* eslint-disable-next-line @next/next/no-img-element -- Vollflächiges Hintergrundbild, Zuschnitt über CSS. */}
-          <img src="/img/innenhof.webp" alt="Sägihof Therwil — Wohnanlage" fetchPriority="high" />
+          <Image src="/img/innenhof.webp" alt="Sägihof Therwil — Wohnanlage" fill sizes="100vw" quality={80} priority />
         </div>
         <div className="page-hero-overlay"></div>
         <div className="page-hero-content">
@@ -45,8 +45,7 @@ export default function WohnungenSeite() {
           </p>
         </div>
         <div className="section-image reveal d1">
-          {/* eslint-disable-next-line @next/next/no-img-element -- Zuschnitt über CSS. */}
-          <img src="/img/wohnzimmer.webp" alt="Helles Wohnzimmer mit Loggia" loading="lazy" />
+          <Image src="/img/wohnzimmer.webp" alt="Helles Wohnzimmer mit Loggia" fill sizes="(max-width: 900px) 100vw, 50vw" quality={80} />
         </div>
       </section>
 

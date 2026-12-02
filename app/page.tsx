@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { seitenMetadaten, SITE_URL } from '@/lib/seo';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -45,11 +46,12 @@ export default function Startseite() {
       {/* ══ HERO (full-bleed) ══ */}
       <section className="hero">
         <div className="hero-bg">
-          {/* eslint-disable-next-line @next/next/no-img-element -- Vollflächiges Hintergrundbild, Zuschnitt über CSS. */}
-          <img
+          {/* next/image: Handys erhalten eine passende Breite statt 2560 px (LCP). */}
+          <Image
             src="/img/innenhof.webp"
             alt="Sägihof — Innenhof mit Grünraum und Spielplatz"
-            fetchPriority="high"
+            fill
+            sizes="100vw" quality={80} priority
           />
         </div>
         <div className="hero-overlay"></div>
@@ -193,8 +195,13 @@ export default function Startseite() {
           </Link>
         </div>
         <div className="section-image reveal d1">
-          {/* eslint-disable-next-line @next/next/no-img-element -- Zuschnitt über CSS. */}
-          <img src="/img/aussicht.webp" alt="Sägihof — Aussenansicht mit begrüntem Innenhof" />
+          <Image
+            src="/img/aussicht.webp"
+            alt="Sägihof — Aussenansicht mit begrüntem Innenhof"
+            fill
+            sizes="(max-width: 900px) 100vw, 50vw"
+            quality={80}
+          />
         </div>
       </section>
 
@@ -222,8 +229,13 @@ export default function Startseite() {
           </Link>
         </div>
         <div className="section-image reveal">
-          {/* eslint-disable-next-line @next/next/no-img-element -- Zuschnitt über CSS. */}
-          <img src="/img/luftbild.webp" alt="Luftbild Sägihof — Zentrale Lage in Therwil" />
+          <Image
+            src="/img/luftbild.webp"
+            alt="Luftbild Sägihof — Zentrale Lage in Therwil"
+            fill
+            sizes="(max-width: 900px) 100vw, 50vw"
+            quality={80}
+          />
           {/*
             Im Original lag hier auskommentiert ein Google-Maps-iFrame als Alternative
             zum Luftbild. Er enthielt keinen echten Einbettungscode ("?pb=...") und ist

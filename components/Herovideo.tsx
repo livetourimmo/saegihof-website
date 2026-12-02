@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 const QUELLE_1080 = '/video/saegihof-lage-1080.mp4';
@@ -53,8 +54,7 @@ export default function Herovideo() {
 
   return (
     <div className="page-hero-bg hero-video">
-      {/* eslint-disable-next-line @next/next/no-img-element -- Vollflächiges Hintergrundbild, Zuschnitt über CSS. */}
-      <img src={POSTER} alt="Therwil aus der Luft — Dorfkern, Felder und Bahnlinie" fetchPriority="high" />
+      <Image src={POSTER} alt="Therwil aus der Luft — Dorfkern, Felder und Bahnlinie" fill sizes="100vw" quality={80} priority />
       {quelle && (
         <video
           ref={videoRef}
