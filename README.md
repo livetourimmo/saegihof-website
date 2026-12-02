@@ -148,7 +148,7 @@ bekommt eine Vorschau-URL.
 | Dienst | Wo | Zweck |
 |---|---|---|
 | liveTour Wohnungsnavigator | `/wohnungen` | Übersicht aller 32 Wohnungen |
-| Atlist | `/lage` | Interaktive Umgebungskarte |
+| liveTour Lagekarte (map.livetour.ch) | `/lage` | Interaktive Umgebungskarte, Kartengrundlage swisstopo |
 
 Die Schriften (Jost, IBM Plex Sans) werden selbst ausgeliefert. Es besteht
 keine Verbindung zu Google Fonts.

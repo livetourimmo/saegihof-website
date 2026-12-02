@@ -6,7 +6,7 @@ import type { NextConfig } from 'next';
  * Die Content-Security-Policy enthält bewusst nur Regeln, die keine Skripte
  * und keine eingebetteten Inhalte betreffen (object-src, base-uri, form-action,
  * frame-ancestors): Die Seite bindet fremde Inhalte per iFrame ein
- * (Wohnungsnavigator von liveTour, Atlist-Karte). Wer script-src oder frame-src
+ * (Wohnungsnavigator und Lagekarte von liveTour). Wer script-src oder frame-src
  * ergänzen möchte, muss beide Anbieter dort aufnehmen.
  *
  * frame-ancestors (wer diese Seite einbetten darf) ersetzt X-Frame-Options: nur die Seite

@@ -241,18 +241,16 @@ export default function LageSeite() {
         </div>
 
         <div className="karte-embed reveal">
-          <ExternerInhalt anbieter="Atlist" beschreibung="Interaktive Karte der Umgebung">
+          {/* Lagekarte von liveTour (map.livetour.ch, seit 2026-12-02 statt Atlist) */}
+          <ExternerInhalt anbieter="liveTour (map.livetour.ch, Kartengrundlage swisstopo)" beschreibung="Interaktive Karte der Umgebung">
           <iframe
-            id="atlist-embed"
-            src="https://my.atlist.com/map/0e2b3422-3760-4a82-aa5d-03abe77f9305?share=true"
-            title="Interaktive Karte der Umgebung"
-            allow="geolocation 'self' https://my.atlist.com"
+            id="lagekarte"
+            src="https://map.livetour.ch/k/saegihof-therwil"
+            title="Lagekarte Sägihof Therwil"
             width="100%"
-            height="400px"
             loading="lazy"
-            frameBorder="0"
-            scrolling="no"
-            allowFullScreen
+            style={{ border: 0 }}
+            allow="fullscreen"
           ></iframe>
           </ExternerInhalt>
         </div>

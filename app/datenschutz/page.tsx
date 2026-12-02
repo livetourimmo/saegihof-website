@@ -118,7 +118,12 @@ export default function DatenschutzSeite() {
             <strong>CloudPano</strong> — virtueller Wohnungsrundgang auf der Seite «Ausbau»
           </li>
           <li>
-            <strong>Atlist</strong> — interaktive Umgebungskarte auf der Seite «Lage»
+            <strong>Lagekarte</strong> der liveTour Immobilienmarketing GmbH (map.livetour.ch,
+            betrieben über Vercel, Serverregion Frankfurt am Main) — interaktive Umgebungskarte auf
+            der Seite «Lage». Die Kartengrundlage und das Luftbild stammen vom Bundesamt für
+            Landestopografie swisstopo, die Orte aus OpenStreetMap und vom Bundesamt für Verkehr.
+            Beim Laden erhalten Vercel und swisstopo Ihre IP-Adresse und Angaben zum Browser. Die
+            Karte setzt keine Cookies und nutzt keine Analyse- oder Werbedienste.
           </li>
         </ul>
         <p>
