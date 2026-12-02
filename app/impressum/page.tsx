@@ -48,11 +48,21 @@ export default function ImpressumSeite() {
         <p>
           liveTour Immobilienmarketing GmbH
           <br />
+          Wellhauserweg 41a
+          <br />
+          8500 Frauenfeld
+          <br />
+          Schweiz
+        </p>
+        <p>
+          Telefon: <a href="tel:+41715752317">071 575 23 17</a>
+          <br />
+          E-Mail: <a href="mailto:info@livetour.ch">info@livetour.ch</a>
+          <br />
+          Web:{' '}
           <a href="https://www.livetour.ch" target="_blank" rel="noopener">
             www.livetour.ch
           </a>
-          <br />
-          <a href="mailto:info@livetour.ch">info@livetour.ch</a>
         </p>
 
         <h2>Haftungsausschluss</h2>
