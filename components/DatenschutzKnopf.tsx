@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { useEinwilligung } from './Einwilligung';
 
 /**
@@ -8,12 +10,23 @@ import { useEinwilligung } from './Einwilligung';
  * lässt. Ergänzt „Cookie-Einstellungen“ in der Fusszeile.
  *
  * Erscheint erst, wenn entschieden wurde (vorher ist die Leiste offen), und
- * nicht, solange die Einstellungen offen sind.
+ * nicht, solange die Einstellungen offen sind. Auf der Startseite steht der
+ * runde Hinweis „Bezug ab“ unten rechts im ersten Bild; der Knopf erscheint
+ * dort deshalb erst, wenn das Startbild halb verlassen ist.
  */
 export default function DatenschutzKnopf() {
   const { wahl, einstellungenOffen, einstellungenOeffnen } = useEinwilligung();
+  const startseite = usePathname() === '/';
+  const [gescrollt, setGescrollt] = useState(false);
 
-  if (wahl === 'unbekannt' || einstellungenOffen) return null;
+  useEffect(() => {
+    const scrollen = () => setGescrollt(window.scrollY > window.innerHeight * 0.5);
+    scrollen();
+    window.addEventListener('scroll', scrollen, { passive: true });
+    return () => window.removeEventListener('scroll', scrollen);
+  }, []);
+
+  if (wahl === 'unbekannt' || einstellungenOffen || (startseite && !gescrollt)) return null;
 
   return (
     <button
