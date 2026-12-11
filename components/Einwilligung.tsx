@@ -1,7 +1,12 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { SPEICHERSCHLUESSEL } from '@/lib/einwilligung';
+import {
+  BESUCHSSCHLUESSEL,
+  GUELTIG_TAGE,
+  SPEICHERSCHLUESSEL,
+  ZEITSCHLUESSEL,
+} from '@/lib/einwilligung';
 
 /**
  * Einwilligung in alles, was über den reinen Seitenbetrieb hinausgeht.
@@ -20,7 +25,9 @@ import { SPEICHERSCHLUESSEL } from '@/lib/einwilligung';
  *    Zustimmung gibt components/Analyse.tsx die Analytics-Cookies frei.
  *
  * Die Wahl liegt im localStorage und nicht in einem Cookie: Sie wird dadurch
- * nie an den Server übertragen.
+ * nie an den Server übertragen. Sie gilt GUELTIG_TAGE, danach wird neu gefragt.
+ * Einbettungen lassen sich zusätzlich nur für den laufenden Besuch freigeben
+ * (sessionStorage), ohne der ganzen Wahl zuzustimmen.
  */
 export type Wahl = 'unbekannt' | 'notwendig' | 'alle';
 
@@ -31,8 +38,12 @@ type Kontextwert = {
   /** Darf der Meta-Pixel geladen werden und Google Analytics Cookies setzen? */
   analyseErlaubt: boolean;
   entscheiden: (wahl: Exclude<Wahl, 'unbekannt'>) => void;
-  /** Verwirft die Wahl, sodass die Abfrage erneut erscheint. */
-  zuruecksetzen: () => void;
+  /** Gibt Navigator und Rundgang für diesen Besuch frei (alle Unterseiten). */
+  fuerBesuchFreigeben: () => void;
+  /** Öffnet die Leiste erneut als Einstellungen, ohne die Wahl zu verwerfen. */
+  einstellungenOeffnen: () => void;
+  einstellungenSchliessen: () => void;
+  einstellungenOffen: boolean;
 };
 
 const EinwilligungKontext = createContext<Kontextwert | null>(null);
@@ -42,11 +53,17 @@ export function EinwilligungProvider({ children }: { children: React.ReactNode }
   // erfolgt deshalb immer mit 'unbekannt' — sonst weicht das im Browser
   // erzeugte Markup vom ausgelieferten ab.
   const [wahl, setWahl] = useState<Wahl>('unbekannt');
+  const [besuch, setBesuch] = useState(false);
+  const [einstellungenOffen, setEinstellungenOffen] = useState(false);
 
   useEffect(() => {
     try {
+      setBesuch(window.sessionStorage.getItem(BESUCHSSCHLUESSEL) === 'ja');
       const gespeichert = window.localStorage.getItem(SPEICHERSCHLUESSEL);
-      if (gespeichert === 'notwendig' || gespeichert === 'alle') setWahl(gespeichert);
+      const zeit = window.localStorage.getItem(ZEITSCHLUESSEL);
+      const alter = Date.now() - new Date(zeit ?? 0).getTime();
+      const gueltig = alter >= 0 && alter < GUELTIG_TAGE * 24 * 60 * 60 * 1000;
+      if (gueltig && (gespeichert === 'notwendig' || gespeichert === 'alle')) setWahl(gespeichert);
     } catch {
       // Privater Modus oder gesperrter Speicher: Dann gilt die Wahl für diesen
       // Besuch und wird nicht behalten.
@@ -55,19 +72,24 @@ export function EinwilligungProvider({ children }: { children: React.ReactNode }
 
   const entscheiden = useCallback((neue: Exclude<Wahl, 'unbekannt'>) => {
     setWahl(neue);
+    setEinstellungenOffen(false);
+    // «Nur notwendige» nimmt auch eine Freigabe für diesen Besuch zurück.
+    if (neue === 'notwendig') setBesuch(false);
     try {
       window.localStorage.setItem(SPEICHERSCHLUESSEL, neue);
+      window.localStorage.setItem(ZEITSCHLUESSEL, new Date().toISOString());
+      if (neue === 'notwendig') window.sessionStorage.removeItem(BESUCHSSCHLUESSEL);
     } catch {
       // Siehe oben — die Wahl gilt dann nur für diesen Besuch.
     }
   }, []);
 
-  const zuruecksetzen = useCallback(() => {
-    setWahl('unbekannt');
+  const fuerBesuchFreigeben = useCallback(() => {
+    setBesuch(true);
     try {
-      window.localStorage.removeItem(SPEICHERSCHLUESSEL);
+      window.sessionStorage.setItem(BESUCHSSCHLUESSEL, 'ja');
     } catch {
-      // Nichts zu tun.
+      // Nicht speicherbar: Die Freigabe gilt dann nur für diese Seite.
     }
   }, []);
 
@@ -75,10 +97,13 @@ export function EinwilligungProvider({ children }: { children: React.ReactNode }
     <EinwilligungKontext.Provider
       value={{
         wahl,
-        fremdinhalteErlaubt: wahl === 'alle',
+        fremdinhalteErlaubt: wahl === 'alle' || besuch,
         analyseErlaubt: wahl === 'alle',
         entscheiden,
-        zuruecksetzen,
+        fuerBesuchFreigeben,
+        einstellungenOffen,
+        einstellungenOeffnen: () => setEinstellungenOffen(true),
+        einstellungenSchliessen: () => setEinstellungenOffen(false),
       }}
     >
       {children}

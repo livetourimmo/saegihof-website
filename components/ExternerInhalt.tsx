@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { useEinwilligung } from './Einwilligung';
 
@@ -12,10 +11,10 @@ import { useEinwilligung } from './Einwilligung';
  * auf. Das ist der entscheidende Punkt: Ein Banner, das erst nach dem Laden
  * fragt, hätte keine Wirkung.
  *
- * Zusätzlich zur allgemeinen Einwilligung lässt sich jede Einbettung einzeln
- * freigeben. Wer nur diese eine Karte sehen möchte, muss dafür nicht dem
- * Nachladen aller Fremdinhalte zustimmen; die Freigabe gilt dann nur für den
- * laufenden Besuch und wird nicht gespeichert.
+ * Zusätzlich zur allgemeinen Einwilligung lassen sich die Einbettungen für den
+ * laufenden Besuch freigeben (alle Unterseiten, bis der Tab geschlossen wird),
+ * ohne Statistik und Meta-Pixel zuzustimmen. Dauerhaft gespeichert wird dabei
+ * nichts.
  */
 export default function ExternerInhalt({
   anbieter,
@@ -28,10 +27,9 @@ export default function ExternerInhalt({
   beschreibung: string;
   children: React.ReactNode;
 }) {
-  const { fremdinhalteErlaubt, entscheiden } = useEinwilligung();
-  const [einzelfreigabe, setEinzelfreigabe] = useState(false);
+  const { fremdinhalteErlaubt, entscheiden, fuerBesuchFreigeben } = useEinwilligung();
 
-  if (fremdinhalteErlaubt || einzelfreigabe) return <>{children}</>;
+  if (fremdinhalteErlaubt) return <>{children}</>;
 
   return (
     <div className="externer-inhalt">
@@ -45,18 +43,23 @@ export default function ExternerInhalt({
           <button
             type="button"
             className="externer-inhalt-btn externer-inhalt-btn-primaer"
-            onClick={() => setEinzelfreigabe(true)}
+            onClick={fuerBesuchFreigeben}
           >
-            Inhalt einmalig laden
+            Für diesen Besuch laden
           </button>
           <button
             type="button"
             className="externer-inhalt-btn"
             onClick={() => entscheiden('alle')}
           >
-            Externe Inhalte immer erlauben
+            Alle Dienste immer erlauben
           </button>
         </div>
+        <p className="externer-inhalt-hinweis">
+          „Für diesen Besuch laden“ gilt, bis Sie den Tab schliessen. „Alle Dienste immer erlauben“
+          entspricht „Alle akzeptieren“ (auch Statistik und Meta-Pixel) und lässt sich über
+          „Datenschutz-Einstellungen“ unten rechts jederzeit ändern.
+        </p>
       </div>
     </div>
   );

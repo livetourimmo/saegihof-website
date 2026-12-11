@@ -3380,3 +3380,72 @@ h1 {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+
+/* ==========================================================================
+   DATENSCHUTZ-EINSTELLUNGEN: Knopf unten rechts (seit 2026-12-11)
+   --------------------------------------------------------------------------
+   Öffnet die Leiste erneut als Einstellungen. Unter Navigation (200) und
+   Leiste (300).
+   ========================================================================== */
+
+.datenschutz-knopf {
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(31, 59, 44, 0.18);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--forest);
+  box-shadow: 0 8px 24px rgba(28, 38, 32, 0.12);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.datenschutz-knopf:hover {
+  opacity: 0.8;
+}
+
+.cookiebanner {
+  outline: none;
+}
+
+.cookiebanner-text {
+  position: relative;
+}
+
+.cookiebanner-schliessen {
+  float: right;
+  margin: 0 0 0.5rem 1rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cookiebanner-aktuell {
+  margin-top: 0.5rem;
+  color: var(--forest);
+}
+
+.externer-inhalt-hinweis {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media print {
+  .datenschutz-knopf {
+    display: none;
+  }
+}

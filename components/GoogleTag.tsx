@@ -1,4 +1,4 @@
-import { SPEICHERSCHLUESSEL } from '@/lib/einwilligung';
+import { SPEICHERSCHLUESSEL, ZEITSCHLUESSEL } from '@/lib/einwilligung';
 
 /**
  * Google-Tag im Einwilligungsmodus (Consent Mode v2).
@@ -23,7 +23,10 @@ export default function GoogleTag() {
   const einrichten = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 var statistik = false;
-try { statistik = localStorage.getItem(${JSON.stringify(SPEICHERSCHLUESSEL)}) === 'alle'; } catch (e) {}
+try {
+  var alter = Date.now() - new Date(localStorage.getItem(${JSON.stringify(ZEITSCHLUESSEL)}) || 0).getTime();
+  statistik = localStorage.getItem(${JSON.stringify(SPEICHERSCHLUESSEL)}) === 'alle' && alter >= 0 && alter < 365 * 24 * 60 * 60 * 1000;
+} catch (e) {}
 gtag('consent', 'default', {
   ad_storage: 'denied',
   ad_user_data: 'denied',

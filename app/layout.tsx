@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import ScrollEffects from '@/components/ScrollEffects';
 import { EinwilligungProvider } from '@/components/Einwilligung';
 import Cookiebanner from '@/components/Cookiebanner';
+import DatenschutzKnopf from '@/components/DatenschutzKnopf';
 import Analyse from '@/components/Analyse';
 import GoogleTag from '@/components/GoogleTag';
 import MetaPixel from '@/components/MetaPixel';
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <EinwilligungProvider>
           {children}
+          <DatenschutzKnopf />
           <Cookiebanner />
           <Analyse />
           <MetaPixel />

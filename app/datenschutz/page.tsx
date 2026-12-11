@@ -144,10 +144,18 @@ export default function DatenschutzSeite() {
         <p>
           Ihre Entscheidung selbst speichern wir im lokalen Speicher Ihres Browsers
           (<em>localStorage</em>) und nicht in einem Cookie. Sie wird dadurch nie an unseren Server
-          übertragen. Über den Verweis „Cookie-Einstellungen“ in der Fusszeile können Sie die
-          Abfrage jederzeit erneut öffnen und Ihre Wahl ändern. Nehmen Sie eine Zustimmung zurück,
+          übertragen. Sie gilt zwölf Monate, danach fragen wir erneut. Über den Knopf
+          „Datenschutz-Einstellungen“ unten rechts oder den Verweis „Cookie-Einstellungen“ in der
+          Fusszeile können Sie die Abfrage jederzeit erneut öffnen und Ihre Wahl ändern. Nehmen Sie eine Zustimmung zurück,
           werden Meta-Pixel und Einbettungen unmittelbar wieder entfernt, Google Analytics wird auf
           den cookielosen Betrieb zurückgestellt und seine Cookies werden gelöscht.
+        </p>
+        <p>
+          Wohnungsnavigator und Rundgang lassen sich auch direkt an ihrer Stelle freigeben, ohne
+          der Statistik und dem Meta-Pixel zuzustimmen: „Für diesen Besuch laden“ gilt nur für den
+          aktuellen Besuch. Die Freigabe wird im Sitzungsspeicher Ihres Browsers
+          (<em>sessionStorage</em>) vermerkt und beim Schliessen des Tabs gelöscht. „Alle Dienste
+          immer erlauben“ entspricht „Alle akzeptieren“.
         </p>
         <p>
           Solange Sie nicht zugestimmt haben, werden weder der Meta-Pixel noch eine der
@@ -194,8 +202,8 @@ export default function DatenschutzSeite() {
           Google setzen wir nicht ein.
         </p>
         <p>
-          Sie können Ihre Zustimmung jederzeit über „Cookie-Einstellungen“ in der Fusszeile
-          zurücknehmen. Google Analytics setzt dann keine Cookies mehr, die bereits gesetzten
+          Sie können Ihre Zustimmung jederzeit über den Knopf „Datenschutz-Einstellungen“ unten
+          rechts oder „Cookie-Einstellungen“ in der Fusszeile zurücknehmen. Google Analytics setzt dann keine Cookies mehr, die bereits gesetzten
           Analytics-Cookies werden gelöscht, und es werden wieder nur cookielose Signale
           übermittelt.
         </p>

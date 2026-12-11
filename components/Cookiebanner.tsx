@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import { useEinwilligung } from './Einwilligung';
 
 /**
@@ -13,18 +14,43 @@ import { useEinwilligung } from './Einwilligung';
  *
  * Beide Schaltflächen sind gleichwertig gestaltet; „Nur notwendige“ ist keine
  * versteckte Nebentür.
+ *
+ * Über den Knopf unten rechts (DatenschutzKnopf) oder die Fusszeile öffnet
+ * sich dieselbe Leiste als Einstellungen, mit der aktuellen Wahl genannt.
  */
 export default function Cookiebanner() {
-  const { wahl, entscheiden } = useEinwilligung();
+  const { wahl, entscheiden, einstellungenOffen, einstellungenSchliessen } = useEinwilligung();
+  const flaeche = useRef<HTMLDivElement>(null);
 
-  if (wahl !== 'unbekannt') return null;
+  useEffect(() => {
+    if (!einstellungenOffen) return;
+    flaeche.current?.focus();
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') einstellungenSchliessen();
+    };
+    window.addEventListener('keydown', taste);
+    return () => window.removeEventListener('keydown', taste);
+  }, [einstellungenOffen, einstellungenSchliessen]);
+
+  if (wahl !== 'unbekannt' && !einstellungenOffen) return null;
 
   return (
-    <div className="cookiebanner" role="dialog" aria-labelledby="cookiebanner-titel">
+    <div
+      ref={flaeche}
+      tabIndex={-1}
+      className="cookiebanner"
+      role="dialog"
+      aria-labelledby="cookiebanner-titel"
+    >
       <div className="cookiebanner-inner">
         <div className="cookiebanner-text">
+          {einstellungenOffen && (
+            <button type="button" className="cookiebanner-schliessen" onClick={einstellungenSchliessen}>
+              Schliessen
+            </button>
+          )}
           <p id="cookiebanner-titel" className="cookiebanner-titel">
-            Cookies und externe Inhalte
+            {einstellungenOffen ? 'Datenschutz-Einstellungen' : 'Cookies und externe Inhalte'}
           </p>
           <p>
             Für den Betrieb dieser Webseite ist nichts davon nötig. Mit Ihrer Zustimmung messen wir
@@ -33,9 +59,15 @@ export default function Cookiebanner() {
             Rundgang von den Servern ihrer Anbieter. Lehnen Sie ab, werden
             keine Cookies gesetzt; Google Analytics läuft dann nur eingeschränkt im
             Einwilligungsmodus und erhält dabei Ihre IP-Adresse, aber nur cookielose Signale.
-            Näheres in der{' '}
+            Ihre Wahl gilt zwölf Monate und lässt sich jederzeit über den Knopf
+            „Datenschutz-Einstellungen“ unten rechts ändern. Näheres in der{' '}
             <Link href="/datenschutz">Datenschutzerklärung</Link>.
           </p>
+          {einstellungenOffen && wahl !== 'unbekannt' && (
+            <p className="cookiebanner-aktuell">
+              Aktuell: {wahl === 'alle' ? 'Alle akzeptiert' : 'Nur notwendige'}.
+            </p>
+          )}
         </div>
         <div className="cookiebanner-knoepfe">
           <button
